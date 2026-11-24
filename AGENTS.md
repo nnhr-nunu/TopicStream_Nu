@@ -72,7 +72,7 @@ Cursor / Claude Code で開発するときの最短導線。全文読み込み�
 
 ## Git
 
-切りの良いところで日本語メッセージで commit し `origin` へ push する。`.ts` / `.tsx` を変えたら `npm test` と `npm run lint`。可能なら `npm run typecheck` も通す。
+切りの良いところで日本語メッセージで commit し `origin` へ push する。`.ts` / `.tsx` を変えたら `npm test` と `npm run lint` と `npm run typecheck` を通してから push する（CI は型で落ちるとテスト・ビルドまで進まないので、テストが通っても型で止まる。2026-11-24 NunuDB web で起きた）。
 
 Windows の既定ターミナルは PowerShell（[`.vscode/settings.json`](./.vscode/settings.json)）。bash 形式の heredoc は使わず、1行メッセージか PowerShell here-string（`@'...'@`）/ `git commit -F` を使う。
 
