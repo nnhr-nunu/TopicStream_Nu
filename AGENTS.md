@@ -20,7 +20,7 @@ Cursor / Claude Code で開発するときの最短導線。全文読み込み�
 | オーバーレイ（OBS用） | [`app/overlay/`](./src/app/overlay/) + [`overlay-workspace.tsx`](./src/components/overlay-workspace.tsx) |
 | お題ごとの静的なページ（検索の入口） | [`topic-pages.ts`](./src/lib/topic-pages.ts)（同梱のお題 → URL・近いお題）→ [`app/topics/[slug]/`](./src/app/topics/%5Bslug%5D/page.tsx) / [`topic-page-start.tsx`](./src/components/topic-page-start.tsx)。sitemap と図鑑の下の一覧（[`topic-page-index.tsx`](./src/components/topic-page-index.tsx)）にも出る |
 | 検索まわり（title・canonical・共有カード・noindex） | [`page-metadata.ts`](./src/lib/page-metadata.ts)（各 `page.tsx` の `generateMetadata` から呼ぶ。配信用の画面は `streamPageMetadata`、キー無しデモは丸ごと noindex）。ホームの最初の HTML は [`home-intro.tsx`](./src/components/home-intro.tsx)（保存したマップを読む前に出す紹介。検索のクローラーが読む） |
-| AI の学習・取り込みへの守り（robots.txt・llms.txt・TDM の予約・おとりの道） | [`aiGuard.ts`](./src/lib/aiGuard.ts)（全サービス共通・自動生成なので直さない。正本は `~/.claude/skills/new-cf-service/templates/project/shared/`）→ [`app/robots.txt/route.ts`](./src/app/robots.txt/route.ts)（今の Allow / Disallow を渡す）/ [`ai-notice.tsx`](./src/components/ai-notice.tsx)（layout の最後に置く案内）/ `next.config.ts` の `tdm-reservation`（通常ビルドのみ）。`public/llms.txt`・`public/.well-known/`・`public/_archive/` も自動生成 |
+| AI の学習・取り込みへの守り（robots.txt・llms.txt・TDM の予約・おとりの道＝robots.txt で全員に止めたページで、来るのは robots.txt を守らない取り込みだけ） | [`aiGuard.ts`](./src/lib/aiGuard.ts)（全サービス共通・自動生成なので直さない。正本は `~/.claude/skills/new-cf-service/templates/project/shared/`）→ [`app/robots.txt/route.ts`](./src/app/robots.txt/route.ts)（今の Allow / Disallow を渡す）/ [`ai-notice.tsx`](./src/components/ai-notice.tsx)（layout の最後に置く案内）/ `next.config.ts` の `tdm-reservation`（通常ビルドのみ）。`public/llms.txt`・`public/.well-known/`・`public/_archive/` も自動生成 |
 | 話した話題のまとめ（NOW の履歴・タイムスタンプ） | [`talk-log.ts`](./src/lib/talk-log.ts)（ボードをまたいで 1 本の時系列）→ [`use-talk-log.ts`](./src/hooks/use-talk-log.ts)（記録）/ [`talk-summary.tsx`](./src/components/talk-summary.tsx)（設定画面） |
 | 自分の AI キー（利用者が入れる Gemini のキー） | [`ai-key-settings.tsx`](./src/components/ai-key-settings.tsx) + [`ai-key.ts`](./src/lib/ai-key.ts)（接続テストの文）/ [`ai-key-steps.tsx`](./src/components/ai-key-steps.tsx)（作り方。使い方ページと共用）。サーバー側は `api/gemini` の `ownKey`。AI の上限のお知らせから設定のこの欄を開くのは [`settings-open.ts`](./src/lib/settings-open.ts) |
 | 別の端末へ引き継ぐ（引き継ぎコード） | [`transfer.ts`](./src/lib/transfer.ts)（コードで暗号化・受け取ったボードの足し方）→ [`transfer-client.ts`](./src/lib/transfer-client.ts) / [`transfer-store.ts`](./src/lib/transfer-store.ts) + [`app/api/transfer/`](./src/app/api/transfer/) / [`device-transfer.tsx`](./src/components/device-transfer.tsx) |
@@ -31,7 +31,7 @@ Cursor / Claude Code で開発するときの最短導線。全文読み込み�
 | 公開する文のフィルタ（個人情報・暴言・晒し・差別語。重い悩みは通す） | [`public-text.ts`](./src/lib/public-text.ts)（図鑑・人気のお題・みんなのマップ・AI への指示で共通）。実名の悪口など文字で見分けられないものは `topic-archive-data.ts` で手作業で隠す |
 | ショートカット | [`use-hotkeys.ts`](./src/hooks/use-hotkeys.ts)（効かせない場面の判定は [`key-guards.ts`](./src/lib/key-guards.ts)。拡大縮小の F / 0 / ± は `board-canvas.tsx`） |
 | 未完了タスク | [`task.md`](./task.md) |
-| AI の批評会議の記録と判断待ちの提案（本人の決定ではない） | [`docs/critique.md`](./docs/critique.md) |
+| AI に批評させた記録と判断待ちの提案（ぬぬはらの決定ではない） | [`docs/critique.md`](./docs/critique.md) |
 | クレジット表記（配信・動画の概要欄に書いてもらう文） | [`credit.ts`](./src/lib/credit.ts)（文面の元）→ [`credit-notice.tsx`](./src/components/credit-notice.tsx)（使い方ページの「配信・動画で使うとき」。コピー付き）。README の「クレジット表記のお願い」も同じ文なので、変えるときは両方そろえる |
 | セットアップ・キー・公開URL・運用（図鑑の自動育成・広告・使用量） | [`docs/setup.md`](./docs/setup.md)（README は利用者向けなので、ここには置かない） |
 
