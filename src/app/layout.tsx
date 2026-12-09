@@ -3,6 +3,7 @@ import { Geist_Mono, Noto_Sans_JP } from "next/font/google";
 
 import { AiNotice } from "@/components/ai-notice";
 import { AppProviders } from "@/components/app-providers";
+import { CfBeacon } from "@/components/cf-beacon";
 import { adConfig } from "@/lib/ads";
 import { SHARE_TITLE, SITE_DESCRIPTION, SITE_ROBOTS, SITE_TITLE } from "@/lib/page-metadata";
 import { siteUrl } from "@/lib/site-url";
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         <AppProviders>{children}</AppProviders>
         <AiNotice />
+        <CfBeacon />
       </body>
     </html>
   );

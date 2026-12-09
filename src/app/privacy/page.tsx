@@ -2,6 +2,7 @@ import type { ResolvingMetadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { cfBeaconToken } from "@/lib/cf-beacon";
 import { pageMetadata } from "@/lib/page-metadata";
 
 export function generateMetadata(_: unknown, parent: ResolvingMetadata) {
@@ -109,6 +110,18 @@ export default function PrivacyPage() {
           </p>
           <p>広告は、ホーム・みんなが作った話題マップ・トピック図鑑（お題ごとのページを含む）・使い方のページにのみ表示され、配信用のオーバーレイには表示されません。</p>
         </Section>
+
+        {cfBeaconToken && (
+          <Section title="アクセス解析について">
+            <p>
+              どれだけ使われているかを知って当ツールをよくするため、Cloudflare 社のアクセス解析「Cloudflare Web Analytics」を使っています。Cookie
+              を使わず、人を見分けません。ページを開くと、開いたページ・来る前のサイト・国・端末と OS とブラウザの種類・表示の速さが、お使いのブラウザから
+              Cloudflare 社に送られます。Cloudflare 社による扱いは、同社の
+              <ExternalLink href="https://www.cloudflare.com/privacypolicy/">プライバシーポリシー</ExternalLink>
+              に従います。配信用のオーバーレイでは使いません。
+            </p>
+          </Section>
+        )}
 
         <Section title="お問い合わせ">
           <p>
